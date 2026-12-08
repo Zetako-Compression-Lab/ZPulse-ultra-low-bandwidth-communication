@@ -1,18 +1,20 @@
 # ZPulse
 
-## Meaning in a few bytes.
+ZPulse is a Zetako research project on transmitting essential status, position and event information over very low-bandwidth links.
 
-**ZPulse is an ultra-low-bandwidth communication protocol developed and under active development within Zetako Compression Lab.**
+## Published research results
 
-It explores how essential operational meaning can remain communicable when bandwidth, energy, connectivity or device resources become severe constraints.
+### 13 October 2026 · Acknowledgement batching
 
-ZPulse is designed around a simple principle:
+On a clean simulated link, a full batch of eight acknowledgements reduced IP traffic by **15.51%**. At 70% acknowledgement loss, the same batch limit produced **13.66% more traffic** and increased p95 confirmation latency by about **60 seconds** in the screening test. Sparse traffic yielded no byte savings. These measurements apply to the experimental transport harness. [Experiment and negative results](research/ack-coalescing-experiments.md)
 
-> When the full message cannot reasonably travel, transmit the information that matters most.
+### Earlier research
 
-Public ZPulse documentation intentionally describes the **engineering objective, application domains and measured outcomes** without publishing the proprietary wire format, semantic dictionaries, protocol profiles or encoding internals.
+- **12 October · Phase 0 and 0.5.** Codec baseline, followed by protocol experiments. [Phase 0](research/phase-0-codec-audit.md) · [Phase 0.5](research/phase-0-5-protocol-research.md)
+- **13 October · Phase 1.** Secure host proof of concept and comparisons of transport carriers. [Phase 1](research/phase-1-secure-messaging.md) · [Carrier comparison](research/competitive-carriers.md)
+- **13 October · ACK loss research.** Confirmation and retransmission cost before the later batching experiments. [ACK loss study](research/ack-loss-research.md) · [Optimization hypotheses](research/ack-optimization-proposals.md)
 
----
+[Full research archive](research/README.md) · [Campaign summary](research/2026-10-zpulse-results.md)
 
 ## Where ZPulse fits inside Zetako
 
@@ -147,15 +149,6 @@ Publicly disclosed characteristics of the ZPulse research include:
 - single-message operation that does not require a long communication history to express an event.
 
 Detailed codec construction, bit allocation, semantic tables, wire compatibility rules, security profiles and optimization techniques remain internal research material.
-
----
-
-## Published research results
-
-- **[Research archive — October 2026](research/README.md)**: chronological Phase 0, Phase 0.5, Phase 1 and competitive benchmark reports, including measured results, negative findings and limitations.
-- [ACK loss research](research/ack-loss-research.md) and [ACK optimization proposals](research/ack-optimization-proposals.md): measured confirmation costs and explicitly theoretical optimization hypotheses.
-- [ACK coalescing experiments](research/ack-coalescing-experiments.md): measured batching gains, latency trade-offs, high-loss regressions and localhost validation.
-- [Consolidated research overview](research/2026-10-zpulse-results.md): executive synthesis of all campaigns. **No proprietary code or protocol internals are published.**
 
 ---
 
